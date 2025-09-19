@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MindMate AI — Your AI Wellness Partner</title>
+  <meta name="description" content="MindMate AI: an AI-powered mental wellness platform with CBT-based chatbot, mood tracking, meditations and community features.">
+  <meta name="theme-color" content="#5B7CFF">
+  <style>
+    /* --- Simple responsive design & clean UI --- */
+    :root{--accent:#000000;--muted:#4a4c52;--bg:#f7f8fb;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#1b2afd);color:#fff;padding:18px 20px}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .nav-links{display:flex;gap:14px}
+    a.logo{font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+    a.nav{color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px}
+    a.nav:hover{background:rgba(36, 36, 36, 0.986)}
+    .hero{display:flex;gap:28px;align-items:center;padding:40px 0}
+    .hero-left{flex:1}
+    .hero h1{font-size:28px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:none;cursor:pointer}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,60,0.06)}
+    .muted{color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .chatbox{height:360px;border-radius:10px;padding:12px;background:linear-gradient(180deg,#fff,#fbfdff);display:flex;flex-direction:column}
+    .chat-log{flex:1;overflow:auto;padding:8px;border-radius:8px;border:1px dashed #eef3ff;background:#fff}
+    footer{padding:28px;background:#2755ec9a;margin-top:36px;border-top:1px solid #eef2ff}
+    .small{font-size:13px}
+    /* Responsive */
+    @media(max-width:880px){.grid-2{grid-template-columns:1fr}.hero{flex-direction:column}.hero h1{font-size:22px}}
+    /* Simple badge */
+    .badge{display:inline-block;background:rgba(255,255,255,0.12);padding:6px 9px;border-radius:999px;font-weight:600}
+
+    /* Banner previews */
+    .banner-row{display:flex;gap:12px;flex-wrap:wrap}
+    .banner{display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #e6eefc;background:#fff}
+    .banner-728{width:728px;height:90px}
+    .banner-300{width:300px;height:250px}
+    /* Newsletter layout */
+    .newsletter{background:linear-gradient(180deg,#fff,#f3f7ff);padding:18px;border-radius:10px}
+    .newsletter header{display:flex;align-items:center;gap:12px}
+    .logo-circle{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7ab9ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .faq dt{font-weight:700}
+    .socials{display:flex;gap:8px}
+    .pill{background:#eef3ff;padding:6px 10px;border-radius:999px;font-weight:600}
+
+    /* Simple blog / community preview cards */
+    .media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div style="display:flex;align-items:center;gap:14px">
+          <a class="logo" href="index.html">MindMate AI</a>
+          <span class="badge">AI • CBT</span>
+        </div>
+        <div class="nav-links">
+          <a class="nav" href="product.html">Product</a>
+          <a class="nav" href="services.html">Services</a>
+          <a class="nav" href="blog.html">Blog</a>
+          <a class="nav" href="community.html">Community</a>
+          <a class="nav" href="contact.html">Contact</a>
+          <button class="btn" onclick="scrollToSection('signup')">Get Started</button>
+        </div>
+      </nav>
+    </div>
+  
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero" style="border: #000000;">
+      <div class="hero-left">
+        <h1>MindMate AI — Your AI Wellness Partner</h1>
+        <p>CBT-informed chatbot, personalized mood tracking, daily meditations and a supportive community — all in one secure place. Built for students, remote workers and busy professionals.</p>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn" onclick="openChat()"  href="product.html">Try the Chatbot</button>
+          <a href="product.html" class="small muted" style="align-self:center">Learn more →</a>
+        </div>
+        <div class="features" style="margin-top:20px">
+          <div class="card">
+            <strong>Personalized Mood Tracking</strong>
+            <p class="muted small">Daily insights and trends you can act on.</p>
+          </div>
+          <div class="card">
+            <strong>CBT-based AI Coach</strong>
+            <p class="muted small">Evidence-informed conversation and coping strategies.</p>
+          </div>
+          <div class="card">
+            <strong>Guided Meditations</strong>
+            <p class="muted small">Short practices to reset focus and calm stress.</p>
+          </div>
+          <div class="card">
+            <strong>Community & Blog</strong>
+            <p class="muted small">Real stories, resources and shared learning.</p>
+          </div>
+        </div>
+      </div>
+      <div style="width:360px">
+        <div class="card">
+          <h3 style="margin:4px 0">Quick Mood Log</h3>
+          <form id="moodForm" onsubmit="return saveMood(event)">
+            <label class="small muted">How are you feeling right now?</label>
+            <select id="mood" style="width:100%;padding:8px;margin-top:8px;border-radius:8px;border:1px solid #eef3ff">
+              <option>😀 Great</option>
+              <option>🙂 Okay</option>
+              <option>😕 Stressed</option>
+              <option>😔 Low</option>
+              <option>😡 Angry</option>
+            </select>
+            <button class="btn" style="margin-top:10px;width:100%">Log Mood</button>
+          </form>
+          <div id="moodChart" style="margin-top:12px" class="muted small">No mood history yet — log to see trends.</div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <strong>Onboarding Tip</strong>
+          <p class="muted small">Enable daily check-ins and try a 3-minute breathing exercise every morning for 7 days.</p>
+        </div>
+      </div>
+    </section>
+
+
+    
+      
+    <section id="product" style="margin-top:28px">
+<div class="card">
+<h2>Product</h2>
+<p class="muted">Overview of core product modules and how they help users.</p>
+<div class="grid-2" style="margin-top:12px">
+<div>
+<h3>AI Chatbot</h3>
+<p class="muted">A friendly CBT-informed conversational agent for reflective conversations, coping techniques, and short exercises.</p>
+<h3 style="margin-top:12px">Mood Tracking</h3>
+<p class="muted">Daily prompts, quick logs, and visual trends to help users notice patterns and triggers.</p>
+<h3 style="margin-top:12px">User Benefits</h3>
+<ul class="muted">
+<li>Private, non-judgmental 24/7 support</li>
+<li>Actionable daily steps and reminders</li>
+<li>Improved self-awareness and mental fitness</li>
+</ul>
+</div>
+<aside>
+<h4 style="margin:4px 0">Live Chat Simulator</h4>
+<div class="chatbox">
+<div id="chatLog" class="chat-log small"></div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<input id="chatInput" placeholder="Say hi — e.g., 'I feel stressed'" style="flex:1;padding:8px;border-radius:8px;border:1px solid #eef3ff">
+<button class="btn" onclick="sendChat()">Send</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+  
+
+   
+    <!-- Key Features / Pricing -->
+    <section id="features" style="margin-top:18px">
+      <div class="card">
+        <h2>Key Features</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <div style="flex:1;min-width:200px">
+            
+            <h3 style="margin:8px 0">MindMate AI</h3>
+            <p class="muted">Secure, private, and evidence-informed mental wellness support.</p>
+          </div>
+          <div style="flex:2;min-width:240px">
+            <h4>Pricing</h4>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+              <div class="card" style="min-width:140px">
+                <strong>Free</strong>
+                <p class="small muted">Basic chatbot, daily mood log, community access</p>
+              </div>
+              <div class="card" style="min-width:140px;border:2px solid var(--accent)">
+                <strong>Premium — R79/month</strong>
+                <p class="small muted">Full CBT sessions, extended meditations, progress analytics</p>
+              </div>
+            </div>
+
+
+            <div style="margin-top:8px"><button class="btn">Start Free Trial</button></div>
+
+<div id="trialModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.6);align-items:center;justify-content:center;">
+  <div style="background:#fff;padding:20px;border-radius:10px;max-width:400px;width:90%">
+    <h3>Start Free Trial</h3>
+    <form onsubmit="event.preventDefault();alert('Free trial started (simulated)')">
+      <input type="email" placeholder="Your email" required style="padding:8px;width:100%;margin-bottom:10px;border-radius:8px;border:1px solid #eef3ff">
+      <button class="btn" style="width:100%">Activate Trial</button>
+    </form>
+    <button onclick="closeTrial()" style="margin-top:10px;background:none;border:none;color:#5B7CFF;cursor:pointer">Close</button>
+  </div>
+</div>
+            
+
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+         
+          <a class="small muted" href="contact.html">Support & FAQs</a>
+          <div class="socials" style="margin-left:auto">
+            <a class="small muted" href="https://x.com/">Twitter</a>
+            <a class="small muted" href="https://Instagram.com/">Instagram</a>
+         
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+ 
+
+   
+
+   
+
+    <!-- Signup anchor -->
+    <section id="signup" style="margin-top:18px">
+      <div class="card">
+        <h2>Get Started</h2>
+        <p class="muted">Create an account to unlock daily check-ins and a 7-day guided onboarding program.</p>
+        <form onsubmit="event.preventDefault();alert('Signup simulated — integrate backend to register users.')">
+          <input placeholder="Your email" aria-label="email" style="padding:8px;width:260px;border-radius:8px;border:1px solid #eef3ff">
+          <button class="btn" style="margin-left:8px">Create account</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container small muted">© 2025 MindMate AI — Built with care in Cape Town • <a href="#" class="muted">Privacy</a> • <a href="#" class="muted">Terms</a></div>
+  </footer>
+
+  <script>
+    
+
+
+    // --- Simple client-side interactions ---
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+    // Mood logging (localStorage example)
+    function saveMood(e){e.preventDefault();const m=document.getElementById('mood').value;let data=JSON.parse(localStorage.getItem('mm_moods')||'[]');data.push({mood:m,t:Date.now()});localStorage.setItem('mm_moods',JSON.stringify(data));renderMood();return false}
+    function renderMood(){let data=JSON.parse(localStorage.getItem('mm_moods')||'[]');const el=document.getElementById('moodChart');if(!el) return; if(!data.length){el.textContent='No mood history yet — log to see trends.';return;}const last=data.slice(-5).map(x=>x.m).join(' • ');el.textContent='Recent: '+last}
+    renderMood();
+
+    // Chat simulator (toy example) — replace with API integration
+    function openChat(){document.getElementById('chatInput').focus();appendChat('system','Hi — I\'m MindMate. How can I help today?')}
+    function appendChat(role,text){const log=document.getElementById('chatLog');const p=document.createElement('div');p.style.padding='6px';p.style.margin='6px 0';p.style.borderRadius='8px';p.style.background=role==='user'?'#eef3ff':'#f1f8ff';p.textContent=text;log.appendChild(p);log.scrollTop=log.scrollHeight}
+    function sendChat(){const v=document.getElementById('chatInput');if(!v.value) return;appendChat('user',v.value);appendChat('bot','Thanks for sharing — that sounds difficult. Have you tried a grounding exercise (5 senses)?');v.value=''}
+
+    // Small utility: create downloadable newsletter HTML
+    function downloadNewsletter(){const html=document.querySelector('#newsletter').outerHTML;const blob=new Blob([`<!doctype html><html><head><meta charset="utf-8"><title>MindMate Monthly</title></head><body>${html}</body></html>`],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MindMate_Newsletter.html';document.body.appendChild(a);a.click();a.remove()}
+
+    // Bind keyboard shortcut (N) to download newsletter
+    document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'){downloadNewsletter();alert('Newsletter file will download (simulated).')}})
+  </script>
+</body>
+</html>

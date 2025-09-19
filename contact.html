@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+/* --- Simple responsive design & clean UI --- */
+ :root{--accent:#000000;--muted:#4a4c52;--bg:#f7f8fb;--card:#ffffff}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+header{background:linear-gradient(90deg,var(--accent),#7ab9ff);color:#fff;padding:18px 20px}
+.container{max-width:1100px;margin:0 auto;padding:28px}
+nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.nav-links{display:flex;gap:14px}
+a.logo{font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+a.nav{color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px}
+a.nav:hover{background:rgba(36, 36, 36, 0.986)}
+.hero{display:flex;gap:28px;align-items:center;padding:40px 0}
+.hero-left{flex:1}
+.hero h1{font-size:28px;margin:0 0 12px}
+.hero p{color:var(--muted);margin:0 0 18px}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:none;cursor:pointer}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,60,0.06)}
+.muted{color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1fr 360px;gap:18px}
+.chatbox{height:360px;border-radius:10px;padding:12px;background:linear-gradient(180deg,#fff,#fbfdff);display:flex;flex-direction:column}
+.chat-log{flex:1;overflow:auto;padding:8px;border-radius:8px;border:1px dashed #eef3ff;background:#fff}
+footer{padding:28px;background:#2755ec9a;margin-top:36px;border-top:1px solid #eef2ff}
+.small{font-size:13px}
+/* Responsive */
+@media(max-width:880px){.grid-2{grid-template-columns:1fr}.hero{flex-direction:column}.hero h1{font-size:22px}}
+/* Simple badge */
+.badge{display:inline-block;background:rgba(255,255,255,0.12);padding:6px 9px;border-radius:999px;font-weight:600}
+
+
+/* Banner previews */
+.banner-row{display:flex;gap:12px;flex-wrap:wrap}
+.banner{display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #e6eefc;background:#fff}
+.banner-728{width:728px;height:90px}
+.banner-300{width:300px;height:250px}
+/* Newsletter layout */
+.newsletter{background:linear-gradient(180deg,#fff,#f3f7ff);padding:18px;border-radius:10px}
+.newsletter header{display:flex;align-items:center;gap:12px}
+.logo-circle{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7ab9ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.faq dt{font-weight:700}
+.socials{display:flex;gap:8px}
+.pill{background:#eef3ff;padding:6px 10px;border-radius:999px;font-weight:600}
+
+
+/* Simple blog / community preview cards */
+.media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+</style>
+</head>
+<body>
+      <header>
+    <div class="container">
+      <nav>
+        <div style="display:flex;align-items:center;gap:14px">
+          <a class="logo" href="index.html">MindMate AI</a>
+          <span class="badge">AI • CBT</span>
+        </div>
+        <div class="nav-links">
+          <a class="nav" href="product.html">Product</a>
+          <a class="nav" href="services.html">Services</a>
+          <a class="nav" href="blog.html">Blog</a>
+          <a class="nav" href="community.html">Community</a>
+          <a class="nav" href="contact.html">Contact</a>
+        
+        </div>
+      </nav>
+    </div>
+  </header>
+
+    
+    <section  id="contact" style="margin-top:18px;">
+<div class="card">
+<h2>Contact & Support</h2>
+<p class="muted">Email: <a href="mailto:support@mindmate.ai">support@mindmate.ai</a></p>
+<div style="margin-top:8px">
+<h4>FAQs</h4>
+<dl class="faq muted small">
+<dt>Is my data private?</dt>
+<dd>Yes — data is encrypted and only used for improving your in-app experience. You can export and delete your data anytime.</dd>
+<dt>Can MindMate replace a therapist?</dt>
+<dd>No. MindMate is a support tool and is not a substitute for professional mental health care.</dd>
+</dl>
+</div>
+</div>
+</section>
+</body>
+<footer>
+<div class="container small muted">© 2025 MindMate AI — Built with care in Cape Town • <a href="#" class="muted">Privacy</a> • <a href="#" class="muted">Terms</a></div>
+</footer>
+
+
+<script>
+// --- Simple client-side interactions ---
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+
+// Mood logging (localStorage example)
+function saveMood(e){e.preventDefault();const m=document.getElementById('mood').value;let data=JSON.parse(localStorage.getItem('mm_moods')||'[]');data.push({mood:m,t:Date.now()});localStorage.setItem('mm_moods',JSON.stringify(data));renderMood();return false}
+function renderMood(){let data=JSON.parse(localStorage.getItem('mm_moods')||'[]');const el=document.getElementById('moodChart');if(!el) return; if(!data.length){el.textContent='No mood history yet — log to see trends.';return;}const last=data.slice(-5).map(x=>x.m).join(' • ');el.textContent='Recent: '+last}
+renderMood();
+
+
+// Chat simulator (toy example) — replace with API integration
+function openChat(){document.getElementById('chatInput').focus();appendChat('system','Hi — I\'m MindMate. How can I help today?')}
+function appendChat(role,text){const log=document.getElementById('chatLog');const p=document.createElement('div');p.style.padding='6px';p.style.margin='6px 0';p.style.borderRadius='8px';p.style.background=role==='user'?'#eef3ff':'#f1f8ff';p.textContent=text;log.appendChild(p);log.scrollTop=log.scrollHeight}
+function sendChat(){const v=document.getElementById('chatInput');if(!v.value) return;appendChat('user',v.value);appendChat('bot','Thanks for sharing — that sounds difficult. Have you tried a grounding exercise (5 senses)?');v.value=''}
+
+
+// Small utility: create downloadable newsletter HTML
+function downloadNewsletter(){const html=document.querySelector('#newsletter').outerHTML;const blob=new Blob([`<!doctype html><html><head><meta charset="utf-8"><title>MindMate Monthly</title></head><body>${html}</body></html>`],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MindMate_Newsletter.html';document.body.appendChild(a);a.click();a.remove()}
+
+
+// Bind keyboard shortcut (N) to download newsletter
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'){downloadNewsletter();alert('Newsletter file will download (simulated).')}})
+</script>
+
+</html>

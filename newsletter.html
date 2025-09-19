@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Letter</title>
+    <style>
+        :root{--accent:#000000;--muted:#4a4c52;--bg:#f7f8fb;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#1b2afd);color:#fff;padding:18px 20px}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .nav-links{display:flex;gap:14px}
+    a.logo{font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+    a.nav{color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px}
+    a.nav:hover{background:rgba(36, 36, 36, 0.986)}
+    .hero{display:flex;gap:28px;align-items:center;padding:40px 0}
+    .hero-left{flex:1}
+    .hero h1{font-size:28px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:none;cursor:pointer}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,60,0.06)}
+    .muted{color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .chatbox{height:360px;border-radius:10px;padding:12px;background:linear-gradient(180deg,#fff,#fbfdff);display:flex;flex-direction:column}
+    .chat-log{flex:1;overflow:auto;padding:8px;border-radius:8px;border:1px dashed #eef3ff;background:#fff}
+    footer{padding:28px;background:#2755ec9a;margin-top:36px;border-top:1px solid #eef2ff}
+    .small{font-size:13px}
+        /* Responsive */
+    @media(max-width:880px){.grid-2{grid-template-columns:1fr}.hero{flex-direction:column}.hero h1{font-size:22px}}
+         /* Newsletter layout */
+    .newsletter{background:linear-gradient(180deg,#fff,#f3f7ff);padding:18px;border-radius:10px}
+    .newsletter header{display:flex;align-items:center;gap:12px}
+    .logo-circle{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7ab9ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .faq dt{font-weight:700}
+    .socials{display:flex;gap:8px}
+    .pill{background:#eef3ff;padding:6px 10px;border-radius:999px;font-weight:600}
+
+    </style>
+</head>
+<body>
+
+    <section id="newsletter" style="margin-top:18px">
+      <div class="newsletter">
+        <header>
+          <div class="logo-circle">M</div>
+          <div>
+            <h3 style="margin:0">MindMate Monthly</h3>
+            <div class="small muted">September 2025 • Edition 1</div>
+          </div>
+        </header>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eaf2ff">
+        <main>
+          <h4>What's new</h4>
+          <p class="muted">We launched our AI chatbot and mood tracker. Next month: community groups and rewards.</p>
+          <h4 style="margin-top:12px">Tip of the month</h4>
+          <p class="muted small">Try the 4-4-4 breathing: inhale 4s — hold 4s — exhale 4s. Do 3 cycles.</p>
+          <div style="margin-top:12px">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='200'><rect width='600' height='200' rx='12' fill='%23eef6ff'/><text x='50%' y='50%' font-size='22' text-anchor='middle' fill='%235b7cff'>MindMate Newsletter Visual</text></svg>" alt="newsletter visual" style="width:100%;border-radius:8px">
+         
+ <div style="text-align:center; margin:20px 0;">
+  <h3>MindMate Guided Breathing Exercise</h3>
+  
+  <!-- Embed YouTube video -->
+
+<iframe width="560" height="315" 
+    src="https://www.youtube.com/embed/inpok4MKVLM" 
+    title="YouTube video player" 
+    frameborder="0" 
+    allowfullscreen>
+</iframe>
+ </div>
+
+        </div>
+        </main>
+        <footer style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <div class="small muted">Contact: <a href="mailto:support@mindmate.ai">support@mindmate.ai</a></div>
+          <div class="socials small muted">Follow: Twitter • Instagram • LinkedIn</div>
+        </footer>
+      </div>
+    </section>
+    
+</body>
+</html>
